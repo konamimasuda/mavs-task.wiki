@@ -44,8 +44,9 @@
 ```json
 {
   "status": "error",
-  "message": "Invalid data provided. Ether title or content is required."
+  "message": "Invalid data provided. The input data does not meet the required format or constraints. Please ensure that all required fields are correctly filled and adhere to the specified rules."
 }
+
 ```
 サーバーエラー時
 * ステータスコード：'503 Service Unavailable'
@@ -155,11 +156,11 @@
 * ステータスコード：'400 Bad Request', '404 Not Found', '500 Internal Server Error'
 * レスポンスボディ：
 
-・400 Bad Requestの場合
+・バリデーションエラー時
 ```json
 {
   "status": "error",
-  "message": "Invalid data provided. Ether title or content is required."
+  "message": "Invalid data provided. The input data does not meet the required format or constraints. Please ensure that all required fields are correctly filled and adhere to the specified rules."
 }
 ```
 ・404 Not Foundの場合
