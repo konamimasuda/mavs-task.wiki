@@ -20,8 +20,8 @@
 
 ```json
 {
-  "title": "メモのタイトル",
-  "content": "メモの本文"
+  "title": "Memo title",
+  "content": "Memo contents"
 }
 ```
 
@@ -32,8 +32,8 @@
 ```json
 {
   "id": "123",
-  "title": "メモのタイトル",
-  "content": "メモの本文",
+  "title": "Memo title",
+  "content": "Memo contents",
   "createdAt": "2024-08-08T00:00:00Z",
   "updatedAt": "2024-08-08T00:00:00Z"
 }
@@ -43,8 +43,8 @@
 * レスポンスボディ：
 ```json
 {
-  "error": "Invalid input data",
-  "message": "Either title or content is required."
+  "status": "error",
+  "message": "Invalid data provided. Ether title or content is required."
 }
 ```
 サーバーエラー時
@@ -52,7 +52,7 @@
 * レスポンスボディ：
 ```json
 {
-  "error": "Service Unavailable",
+  "status": "error",
   "message": "The server is currently unavailable. Please try again later."
 }
 ```
@@ -94,12 +94,33 @@
 エラー時
 * ステータスコード：'400 Bad Request', '404 Not Found', '500 Internal Server Error'
 * レスポンスボディ：
+
+・400 Bad Requestの場合
 ```json
+{
+  "status": "error",
+  "message": "There was an issue with the request. Please verify the data and try again."
+}
 ```
+・404 Not Foundの場合
+```json
+{
+  "status": "error",
+  "message": "No memos found matching the specified criteria."
+}
+```
+・500 Internal Server Errorの場合
+```json
+{
+  "status": "error",
+  "message": "An internal server error occurred. Please try again later."
+}
+```
+
 
 ### ③メモの編集
 #### エンドポイント情報
-* HTTPメソッド：'PATCH'
+* HTTPメソッド：'PUT'
 * URL：'/memos/{id}'
 
 #### リクエスト情報
@@ -108,8 +129,51 @@
 
 ```json
 {
-  "title": "更新後のメモのタイトル",
-  "content": "更新後のメモの本文"
+  "title": "Updated memo title",
+  "content": "Updated memo contents"
+}
+```
+
+#### レスポンス情報
+成功時
+* ステータスコード：'200 OK'
+* レスポンスボディ：
+```json
+{
+  "status": "success",
+  "message": "Memo updated successfully.",
+  "data": {
+    "id": "1",
+    "title": "Updated memo title",
+    "content": "Updated memo contents",
+    "createdAt": "2024-08-08T00:00:00Z",
+    "updatedAt": "2024-08-08T11:11:11Z"
+  }
+}
+```
+エラー時
+* ステータスコード：'400 Bad Request', '404 Not Found', '500 Internal Server Error'
+* レスポンスボディ：
+
+・400 Bad Requestの場合
+```json
+{
+  "status": "error",
+  "message": "Invalid data provided. Ether title or content is required."
+}
+```
+・404 Not Foundの場合
+```json
+{
+  "status": "error",
+  "message": "Memo not found. Please check the ID and try again."
+}
+```
+・500 Internal Server Errorの場合
+```json
+{
+  "status": "error",
+  "message": "An internal server error occurred. Please try again later."
 }
 ```
 
