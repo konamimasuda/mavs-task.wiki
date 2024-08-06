@@ -185,3 +185,33 @@
 #### リクエスト情報
 * リクエストヘッダー：不要
 * リクエストボディ：不要
+
+#### レスポンス情報
+成功時
+* ステータスコード：'204 No Content'
+* レスポンスボディ： {} (空の状態で、情報を含まない)
+
+エラー時
+* ステータスコード：'400 Bad Request', '404 Not Found', '500 Internal Server Error'
+* レスポンスボディ：
+
+・400 Bad Requestの場合
+```json
+{
+  "status": "error",
+  "message": "There was an issue with the request. Please verify the data and try again."
+}
+```
+・404 Not Foundの場合
+```json
+{
+  "status": "error",
+  "message": "Memo not found. Please check the ID and try again."
+}
+```
+・500 Internal Server Errorの場合
+```json
+{
+  "status": "error",
+  "message": "An internal server error occurred. Please try again later."
+}
