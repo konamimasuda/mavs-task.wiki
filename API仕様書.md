@@ -5,7 +5,7 @@
 * ベースURL： api.example.com/v1/memos
 
 ## 認証
-* ?
+* ソースを見て記載する
 
 ## 機能ごとの情報
 
@@ -49,12 +49,13 @@
 
 ```
 サーバーエラー時
-* ステータスコード：'503 Service Unavailable'
+* ステータスコード：'500 Internal Server Error'
 * レスポンスボディ：
+
 ```json
 {
   "status": "error",
-  "message": "The server is currently unavailable. Please try again later."
+  "message": "An internal server error occurred. Please try again later."
 }
 ```
 
@@ -92,25 +93,21 @@
   ],
 }
 ```
-エラー時
-* ステータスコード：'400 Bad Request', '404 Not Found', '500 Internal Server Error'
+
+リクエストエラー時
+* ステータスコード：'400 Bad Request'
 * レスポンスボディ：
 
-・400 Bad Requestの場合
 ```json
 {
   "status": "error",
   "message": "There was an issue with the request. Please verify the data and try again."
 }
 ```
-・404 Not Foundの場合
-```json
-{
-  "status": "error",
-  "message": "No memos found matching the specified criteria."
-}
-```
-・500 Internal Server Errorの場合
+
+サーバーエラー時
+* ステータスコード：'500 Internal Server Error'
+* レスポンスボディ：
 ```json
 {
   "status": "error",
@@ -118,8 +115,54 @@
 }
 ```
 
+### ③特定のメモ1件の情報取得
+#### エンドポイント情報
+* HTTPメソッド：'GET'
+* URL：'/memos/{id}'
 
-### ③メモの編集
+#### リクエスト情報
+* リクエストヘッダー：'Content-Type: application/json'
+* リクエストボディ：不要
+
+#### レスポンス情報
+成功時
+* ステータスコード：'200 OK'
+* レスポンスボディ：
+```json
+{
+  "status": "success",
+  "data": {
+      "id": "1",
+      "title": "Sample Memo 1",
+      "content": "This is the content of the 1st memo.",
+      "createdAt": "2024-08-08T00:00:00Z",
+      "updatedAt": "2024-08-08T00:00:00Z"
+  }
+}
+```
+
+リクエストエラー時
+* ステータスコード：'400 Bad Request'
+* レスポンスボディ：
+
+```json
+{
+  "status": "error",
+  "message": "There was an issue with the request. Please verify the data and try again."
+}
+```
+
+サーバーエラー時
+* ステータスコード：'500 Internal Server Error'
+* レスポンスボディ：
+```json
+{
+  "status": "error",
+  "message": "An internal server error occurred. Please try again later."
+}
+```
+
+### ④メモの編集
 #### エンドポイント情報
 * HTTPメソッド：'PUT'
 * URL：'/memos/{id}'
@@ -152,25 +195,22 @@
   }
 }
 ```
-エラー時
-* ステータスコード：'400 Bad Request', '404 Not Found', '500 Internal Server Error'
+
+バリデーションエラー時
+* ステータスコード：'400 Bad Request'
 * レスポンスボディ：
 
-・バリデーションエラー時
 ```json
 {
   "status": "error",
   "message": "Invalid data provided. The input data does not meet the required format or constraints. Please ensure that all required fields are correctly filled and adhere to the specified rules."
 }
 ```
-・404 Not Foundの場合
-```json
-{
-  "status": "error",
-  "message": "Memo not found. Please check the ID and try again."
-}
-```
-・500 Internal Server Errorの場合
+
+サーバーエラー時
+* ステータスコード：'500 Internal Server Error'
+* レスポンスボディ：
+
 ```json
 {
   "status": "error",
@@ -178,7 +218,7 @@
 }
 ```
 
-### ④メモの削除
+### ⑤メモの削除
 #### エンドポイント情報
 * HTTPメソッド：'DELETE'
 * URL：'/memos/{id}'
@@ -192,25 +232,21 @@
 * ステータスコード：'204 No Content'
 * レスポンスボディ： {} (空の状態で、情報を含まない)
 
-エラー時
-* ステータスコード：'400 Bad Request', '404 Not Found', '500 Internal Server Error'
+リクエストエラー時
+* ステータスコード：'400 Bad Request'
 * レスポンスボディ：
 
-・400 Bad Requestの場合
 ```json
 {
   "status": "error",
   "message": "There was an issue with the request. Please verify the data and try again."
 }
 ```
-・404 Not Foundの場合
-```json
-{
-  "status": "error",
-  "message": "Memo not found. Please check the ID and try again."
-}
-```
-・500 Internal Server Errorの場合
+
+サーバーエラー時
+* ステータスコード：'500 Internal Server Error'
+* レスポンスボディ：
+
 ```json
 {
   "status": "error",
