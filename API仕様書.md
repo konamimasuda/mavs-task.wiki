@@ -5,7 +5,7 @@
 * ベースURL： api.example.com/v1/memos
 
 ## 認証
-* ソースを見て記載する
+* JWT認証を使用する。
 
 ## 機能ごとの情報
 
@@ -15,7 +15,10 @@
 * URL：'/memos'
 
 #### リクエスト情報
-* リクエストヘッダー：'Content-Type: application/json'
+* リクエストヘッダー：
+- **Content-Type**: `application/json`
+- **Authorization**: `Bearer <Token>`
+  - 認証に使用するトークンを指定する。`<Token>`は、サーバーから発行されたJWTの認証トークンに置き換える。
 * リクエストボディ：
 
 ```json
@@ -65,7 +68,11 @@
 * URL：'/memos'
 
 #### リクエスト情報
-* リクエストヘッダー：'Accept: application/json'
+* リクエストヘッダー：
+- **Accept**: `application/json`
+- **Authorization**: `Bearer <Token>`
+  - 認証に使用するトークンを指定する。`<Token>`は、サーバーから発行されたJWTの認証トークンに置き換える。
+
 * リクエストボディ：不要
 
 #### レスポンス情報
@@ -121,7 +128,11 @@
 * URL：'/memos/{id}'
 
 #### リクエスト情報
-* リクエストヘッダー：'Content-Type: application/json'
+* リクエストヘッダー：
+- **Content-Type**: `application/json`
+- **Authorization**: `Bearer <Token>`
+  - 認証に使用するトークンを指定する。`<Token>`は、サーバーから発行されたJWTの認証トークンに置き換える。
+
 * リクエストボディ：不要
 
 #### レスポンス情報
@@ -168,7 +179,11 @@
 * URL：'/memos/{id}'
 
 #### リクエスト情報
-* リクエストヘッダー：'Content-Type: application/json'
+* リクエストヘッダー：
+- **Content-Type**: `application/json`
+- **Authorization**: `Bearer <Token>`
+  - 認証に使用するトークンを指定する。`<Token>`は、サーバーから発行されたJWTの認証トークンに置き換える。
+
 * リクエストボディ：
 
 ```json
@@ -224,7 +239,9 @@
 * URL：'/memos/{id}'
 
 #### リクエスト情報
-* リクエストヘッダー：不要
+* リクエストヘッダー：
+- **Authorization**: `Bearer <Token>`
+  - 認証に使用するトークンを指定する。`<Token>`は、サーバーから発行されたJWTの認証トークンに置き換える。
 * リクエストボディ：不要
 
 #### レスポンス情報
