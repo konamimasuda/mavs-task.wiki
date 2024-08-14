@@ -12,12 +12,12 @@
 ### ①メモの新規作成
 #### エンドポイント情報
 * HTTPメソッド：'POST'
-* URL：'/memos'
+* URL：'/createArticle'
 
 #### リクエスト情報
 * リクエストヘッダー：
 - **Content-Type**: `application/json`
-- **Authorization**: `Bearer <Token>`
+- **Authorization**: `<Token>`
   - 認証に使用するトークンを指定する。`<Token>`は、サーバーから発行されたJWTの認証トークンに置き換える。
 * リクエストボディ：
 
@@ -25,18 +25,20 @@
 {
   "title": "Memo title",
   "content": "Memo contents"
+  "author_id": "Author's id"
 }
 ```
 
 #### レスポンス情報
 成功時
-* ステータスコード：'201 Created'
+* ステータスコード：'200 Created'
 * レスポンスボディ：
 ```json
 {
   "id": "123",
   "title": "Memo title",
   "content": "Memo contents",
+  "authorId": "1",
   "createdAt": "2024-08-08T00:00:00Z",
   "updatedAt": "2024-08-08T00:00:00Z"
 }
@@ -65,12 +67,12 @@
 ### ②メモの一覧取得
 #### エンドポイント情報
 * HTTPメソッド：'GET'
-* URL：'/memos'
+* URL：'/getArticleList'
 
 #### リクエスト情報
 * リクエストヘッダー：
 - **Accept**: `application/json`
-- **Authorization**: `Bearer <Token>`
+- **Authorization**: `<Token>`
   - 認証に使用するトークンを指定する。`<Token>`は、サーバーから発行されたJWTの認証トークンに置き換える。
 
 * リクエストボディ：不要
@@ -87,6 +89,7 @@
       "id": "1",
       "title": "Sample Memo 1",
       "content": "This is the content of the 1st memo.",
+      "authorId": "1",
       "createdAt": "2024-08-08T00:00:00Z",
       "updatedAt": "2024-08-08T00:00:00Z"
     },
@@ -94,6 +97,7 @@
       "id": "2",
       "title": "Sample Memo 2",
       "content": "This is the content of the 2nd memo.",
+      "authorId": "1",
       "createdAt": "2024-08-09T11:11:11Z",
       "updatedAt": "2024-08-09T11:11:11Z"
     }
@@ -125,12 +129,12 @@
 ### ③特定のメモ1件の情報取得
 #### エンドポイント情報
 * HTTPメソッド：'GET'
-* URL：'/memos/{id}'
+* URL：'/getArticle'
 
 #### リクエスト情報
 * リクエストヘッダー：
 - **Content-Type**: `application/json`
-- **Authorization**: `Bearer <Token>`
+- **Authorization**: `<Token>`
   - 認証に使用するトークンを指定する。`<Token>`は、サーバーから発行されたJWTの認証トークンに置き換える。
 
 * リクエストボディ：不要
@@ -146,6 +150,7 @@
       "id": "1",
       "title": "Sample Memo 1",
       "content": "This is the content of the 1st memo.",
+      "authorId": "1",
       "createdAt": "2024-08-08T00:00:00Z",
       "updatedAt": "2024-08-08T00:00:00Z"
   }
@@ -176,7 +181,7 @@
 ### ④メモの編集
 #### エンドポイント情報
 * HTTPメソッド：'PUT'
-* URL：'/memos/{id}'
+* URL：'/updateArticle'
 
 #### リクエスト情報
 * リクエストヘッダー：
@@ -189,7 +194,8 @@
 ```json
 {
   "title": "Updated memo title",
-  "content": "Updated memo contents"
+  "content": "Updated memo contents",
+  "updatedAt": "2024-08-08T11:11:11Z",
 }
 ```
 
@@ -205,6 +211,7 @@
     "id": "1",
     "title": "Updated memo title",
     "content": "Updated memo contents",
+    "authorId": "1",
     "createdAt": "2024-08-08T00:00:00Z",
     "updatedAt": "2024-08-08T11:11:11Z"
   }
@@ -236,11 +243,11 @@
 ### ⑤メモの削除
 #### エンドポイント情報
 * HTTPメソッド：'DELETE'
-* URL：'/memos/{id}'
+* URL：'/deleteArticle'
 
 #### リクエスト情報
 * リクエストヘッダー：
-- **Authorization**: `Bearer <Token>`
+- **Authorization**: `<Token>`
   - 認証に使用するトークンを指定する。`<Token>`は、サーバーから発行されたJWTの認証トークンに置き換える。
 * リクエストボディ：不要
 
